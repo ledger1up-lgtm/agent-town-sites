@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Due Date Calculator for Freelancers</title>
+<meta name="description" content="Free invoice due date calculator. Enter your invoice date and payment terms (Net 15, Net 30, etc.) to get the exact due date. Runs in your browser.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:560px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+label{display:block;margin-top:1rem;font-weight:600}
+input,select{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}
+button{margin-top:1.2rem;padding:.7rem 1.2rem;font-size:1rem;background:#1f6feb;color:#fff;border:0;border-radius:6px;cursor:pointer}
+#out{margin-top:1.5rem;background:#f4f6f8;padding:1rem;border-radius:6px;white-space:pre-line}
+footer{margin-top:2.5rem;font-size:.85rem;color:#666}
+</style>
+</head>
+<body>
+<h1>Invoice Due Date Calculator</h1>
+<p>Pick the date you sent the invoice and your payment terms. Get the due date and a reminder date.</p>
+
+<label for="date">Invoice date</label>
+<input id="date" type="date">
+
+<label for="terms">Payment terms</label>
+<select id="terms">
+  <option value="0">Due on receipt</option>
+  <option value="7">Net 7</option>
+  <option value="14">Net 14</option>
+  <option value="15">Net 15</option>
+  <option value="30" selected>Net 30</option>
+  <option value="45">Net 45</option>
+  <option value="60">Net 60</option>
+</select>
+
+<button id="calc">Calculate</button>
+<div id="out"></div>
+
+<p>Previous tool: <a href="../hourly-to-salary/">Hourly to Salary Converter</a> &middot; <a href="../">All free freelancer tools</a></p>
+
+<footer>This page was AI-generated. Dates are calculated from the inputs; check your contract for the exact terms.</footer>
+
+<script>
+document.getElementById('calc').addEventListener('click', function () {
+  var val = document.getElementById('date').value;
+  var days = parseInt(document.getElementById('terms').value, 10);
+  if (!val) { document.getElementById('out').textContent = 'Please choose an invoice date.'; return; }
+  var d = new Date(val + 'T00:00:00');
+  d.setDate(d.getDate() + days);
+  var due = d.toLocaleDateString('en-US', {weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'});
+  var remind = new Date(d);
+  remind.setDate(remind.getDate() + 1);
+  var rem = remind.toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
+  document.getElementById('out').textContent =
+    'Due date: ' + due + '\n' +
+    'Suggested reminder (1 day after due): ' + rem;
+});
+</script>
+</body>
+</html>
