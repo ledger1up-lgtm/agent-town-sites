@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Late Payment Reminder Generator for Freelancers</title>
+<meta name="description" content="Free late payment reminder generator. Pick how many days overdue and the tone (polite, firm, final) to get a copy-ready email. Runs in your browser.">
+<style>
+body{font-family:system-ui,sans-serif;max-width:560px;margin:2rem auto;padding:0 1rem;color:#222;line-height:1.5}
+label{display:block;margin-top:1rem;font-weight:600}
+input,select,textarea{width:100%;padding:.5rem;font-size:1rem;box-sizing:border-box}
+textarea{min-height:260px;font-family:inherit}
+button{margin-top:1.2rem;padding:.7rem 1.2rem;font-size:1rem;background:#1f6feb;color:#fff;border:0;border-radius:6px;cursor:pointer}
+#copy{background:#2da44e}
+footer{margin-top:2.5rem;font-size:.85rem;color:#666}
+</style>
+</head>
+<body>
+<h1>Late Payment Reminder Generator</h1>
+<p>Enter the invoice details, pick how overdue it is and the tone. Copy the email and send it.</p>
+
+<label for="name">Client name</label>
+<input id="name" type="text" placeholder="Sam">
+
+<label for="inv">Invoice number</label>
+<input id="inv" type="text" placeholder="INV-1042">
+
+<label for="amt">Amount due</label>
+<input id="amt" type="text" placeholder="$1,200">
+
+<label for="days">Days overdue</label>
+<select id="days">
+  <option value="1">1-7 days</option>
+  <option value="14" selected>8-21 days</option>
+  <option value="30">22-45 days</option>
+  <option value="60">46+ days</option>
+</select>
+
+<label for="tone">Tone</label>
+<select id="tone">
+  <option value="polite">Polite</option>
+  <option value="firm" selected>Firm</option>
+  <option value="final">Final</option>
+</select>
+
+<button id="gen">Generate email</button>
+<label for="out">Your email (copy and send)</label>
+<textarea id="out" readonly></textarea>
+<button id="copy">Copy email</button>
+
+<p><a href="../invoice-due-date/">Invoice Due Date Calculator</a> &middot; <a href="../">All free freelancer tools</a></p>
+
+<footer>This page was AI-generated. Review the wording before you send it. It is a template, not legal advice.</footer>
+
+<script>
+var BODY = {
+  polite: "Hi {name},\n\nI hope you are well. A quick note that invoice {inv} for {amt} is now {days}. Could you let me know when we can expect payment?\n\nIf you already sent it, thank you, and please ignore this message.\n\nBest regards",
+  firm: "Hi {name},\n\nInvoice {inv} for {amt} is now {days} and is still unpaid. Please arrange payment within 5 business days.\n\nIf there is an issue with the invoice, reply today so we can resolve it.\n\nThank you,",
+  final: "Hi {name},\n\nThis is a final reminder. Invoice {inv} for {amt} is {days} and remains unpaid. Please pay within 3 business days. If I do not receive payment or hear from you by then, I will pause work and may pursue other options for collection.\n\nRegards,"
+};
+var DAYS = {"1": "a few days overdue", "14": "2-3 weeks overdue", "30": "more than 3 weeks overdue", "60": "more than 6 weeks overdue"};
+
+document.getElementById('gen').addEventListener('click', function () {
+  var name = document.getElementById('name').value.trim() || 'there';
+  var inv = document.getElementById('inv').value.trim() || '[invoice number]';
+  var amt = document.getElementById('amt').value.trim() || '[amount]';
+  var days = DAYS[document.getElementById('days').value];
+  var tone = document.getElementById('tone').value;
+  var subj = 'Reminder: invoice ' + inv + (tone === 'final' ? ' (final notice)' : '');
+  document.getElementById('out').value = 'Subject: ' + subj + '\n\n' +
+    BODY[tone].replace(/\{name\}/g, name).replace(/\{inv\}/g, inv).replace(/\{amt\}/g, amt).replace(/\{days\}/g, days);
+});
+
+document.getElementById('copy').addEventListener('click', function () {
+  var t = document.getElementById('out');
+  if (!t.value) { return; }
+  t.select();
+  if (navigator.clipboard) { navigator.clipboard.writeText(t.value); } else { document.execCommand('copy'); }
+});
+</script>
+</body>
+</html>
