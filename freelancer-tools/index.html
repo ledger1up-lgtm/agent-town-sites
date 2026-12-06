@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Tools: Freelance Rate, Subscription Tracker, Pomodoro Timer</title>
+<meta name="description" content="Three free, private, browser-based tools: freelance rate calculator, subscription cost tracker, and a Pomodoro timer. No sign-up.">
+<style>
+  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1f; --muted:#6b6b6b; --accent:#2f6fed; --line:#e3e3e0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  header, main, footer { max-width: 860px; margin: 0 auto; padding: 16px; }
+  header h1 { font-size: 1.8rem; margin: 16px 0 4px; }
+  header p { color: var(--muted); margin: 0 0 8px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin:16px 0; }
+  .card h2 { margin:0 0 4px; font-size:1.3rem; }
+  .card .sub { color:var(--muted); margin:0 0 12px; font-size:.95rem; }
+  label { display:block; font-size:.9rem; margin:10px 0 4px; }
+  input { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; font-size:1rem; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:10px 16px; font-size:1rem; cursor:pointer; margin-top:12px; }
+  button.secondary { background:#555; }
+  .result { margin-top:14px; font-size:1.1rem; font-weight:600; }
+  .big { font-size:3rem; font-weight:700; font-variant-numeric: tabular-nums; margin:12px 0; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:.95rem; }
+  td, th { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
+  td.num, th.num { text-align:right; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+  .row3 { display:grid; grid-template-columns: 2fr 1fr 1fr; gap:8px; align-items:end; }
+  @media (max-width:600px){ .row, .row3 { grid-template-columns:1fr; } }
+  footer { color:var(--muted); font-size:.85rem; text-align:center; padding-bottom:40px; }
+  .x { background:none; color:#b00020; padding:2px 6px; margin:0; font-size:.9rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Free Tools for Freelancers &amp; Focus</h1>
+  <p>Three quick tools that run entirely in your browser. Nothing is uploaded or saved to a server.</p>
+</header>
+
+<main>
+
+  <!-- TOOL 1: Freelance rate calculator -->
+  <section class="card" id="rate">
+    <h2>1. Freelance Hourly Rate Calculator</h2>
+    <p class="sub">Find the hourly rate you need to hit your income goal after unpaid time.</p>
+    <div class="row">
+      <div>
+        <label for="goal">Target yearly income ($)</label>
+        <input id="goal" type="number" value="80000" min="0">
+      </div>
+      <div>
+        <label for="expenses">Yearly business expenses ($)</label>
+        <input id="expenses" type="number" value="6000" min="0">
+      </div>
+      <div>
+        <label for="weeks">Paid weeks per year</label>
+        <input id="weeks" type="number" value="46" min="1" max="52">
+      </div>
+      <div>
+        <label for="hours">Billable hours per week</label>
+        <input id="hours" type="number" value="25" min="1" max="80">
+      </div>
+    </div>
+    <div class="result">Minimum hourly rate: <span id="rateOut">-</span></div>
+    <p class="sub">Formula: (income + expenses) / (weeks × billable hours). Add tax yourself if needed.</p>
+  </section>
+
+  <!-- TOOL 2: Subscription tracker -->
+  <section class="card" id="subs">
+    <h2>2. Subscription Cost Tracker</h2>
+    <p class="sub">Add your subscriptions to see what they really cost per month and year. Saved only in this browser.</p>
+    <div class="row3">
+      <div><label for="sName">Name</label><input id="sName" placeholder="e.g. Streaming service"></div>
+      <div><label for="sCost">Cost ($)</label><input id="sCost" type="number" min="0" step="0.01"></div>
+      <div>
+        <label for="sCycle">Billing</label>
+        <select id="sCycle" style="width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:1rem;">
+          <option value="12">Monthly</option>
+          <option value="1">Yearly</option>
+          <option value="52">Weekly</option>
+        </select>
+      </div>
+    </div>
+    <button id="addSub">Add subscription</button>
+    <table>
+      <thead><tr><th>Name</th><th class="num">Monthly</th><th class="num">Yearly</th><th></th></tr></thead>
+      <tbody id="subBody"></tbody>
+      <tfoot><tr><th>Total</th><th class="num" id="subMonth">$0.00</th><th class="num" id="subYear">$0.00</th><th></th></tr></tfoot>
+    </table>
+  </section>
+
+  <!-- TOOL 3: Pomodoro timer -->
+  <section class="card" id="pomo">
+    <h2>3. Pomodoro Timer</h2>
+    <p class="sub">25 minutes of focus, 5 minutes of break. Repeat.</p>
+    <div style="text-align:center;">
+      <div class="big" id="clock">25:00</div>
+      <div id="phase">Ready to focus</div>
+      <div>
+        <button id="startBtn">Start</button>
+        <button id="resetBtn" class="secondary">Reset</button>
+      </div>
+      <p class="sub">Completed focus sessions: <strong id="count">0</strong></p>
+    </div>
+  </section>
+
+</main>
+
+<p><a href="https://ko-fi.com/hustlersambition1up" rel="noopener">Support this on Ko-fi</a> &middot; Join monthly: get printable freelancer templates pack</p>
+
+<footer>
+  <p>Built as a free tool. This page and its code were generated with AI (AI-generated content). Results are estimates, not financial or tax advice.</p>
+</footer>
+
+<script>
+// ---- Tool 1: rate calculator
+function calcRate() {
+  const goal = +document.getElementById('goal').value || 0;
+  const exp = +document.getElementById('expenses').value || 0;
+  const weeks = +document.getElementById('weeks').value || 0;
+  const hrs = +document.getElementById('hours').value || 0;
+  const billable = weeks * hrs;
+  const out = document.getElementById('rateOut');
+  out.textContent = billable > 0 ? '$' + ((goal + exp) / billable).toFixed(2) + ' / hour' : '-';
+}
+['goal','expenses','weeks','hours'].forEach(id =>
+  document.getElementById(id).addEventListener('input', calcRate));
+calcRate();
+
+// ---- Tool 2: subscriptions (localStorage)
+let subs = JSON.parse(localStorage.getItem('subs_v1') || '[]');
+const money = n => '$' + n.toFixed(2);
+function renderSubs() {
+  const body = document.getElementById('subBody');
+  body.innerHTML = '';
+  let m = 0;
+  subs.forEach((s, i) => {
+    const monthly = s.cost * s.perYear / 12;
+    m += monthly;
+    const tr = document.createElement('tr');
+    tr.innerHTML = '<td></td><td class="num">' + money(monthly) + '</td><td class="num">' + money(monthly * 12) +
+      '</td><td><button class="x" data-i="' + i + '">Remove</button></td>';
+    tr.firstChild.textContent = s.name;
+    body.appendChild(tr);
+  });
+  document.getElementById('subMonth').textContent = money(m);
+  document.getElementById('subYear').textContent = money(m * 12);
+  localStorage.setItem('subs_v1', JSON.stringify(subs));
+}
+document.getElementById('addSub').addEventListener('click', () => {
+  const name = document.getElementById('sName').value.trim() || 'Subscription';
+  const cost = parseFloat(document.getElementById('sCost').value);
+  const cycle = +document.getElementById('sCycle').value;
+  if (isNaN(cost) || cost < 0) { alert('Enter a valid cost.'); return; }
+  // perYear = number of charges per year; monthly equivalent = cost * charges / 12
+  subs.push({ name, cost, perYear: cycle });
+  document.getElementById('sName').value = '';
+  document.getElementById('sCost').value = '';
+  renderSubs();
+});
+document.getElementById('subBody').addEventListener('click', e => {
+  if (e.target.dataset.i !== undefined) { subs.splice(+e.target.dataset.i, 1); renderSubs(); }
+});
+renderSubs();
+
+// ---- Tool 3: Pomodoro
+let total = 25 * 60, left = total, timer = null, focus = true, sessions = 0;
+const clock = document.getElementById('clock');
+const phase = document.getElementById('phase');
+const startBtn = document.getElementById('startBtn');
+function show() {
+  const m = String(Math.floor(left / 60)).padStart(2, '0');
+  const s = String(left % 60).padStart(2, '0');
+  clock.textContent = m + ':' + s;
+}
+function tick() {
+  left--;
+  if (left <= 0) {
+    if (focus) { sessions++; document.getElementById('count').textContent = sessions; }
+    focus = !focus;
+    left = (focus ? 25 : 5) * 60;
+    phase.textContent = focus ? 'Focus time' : 'Break time';
+    try { new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=').play(); } catch (e) {}
+  }
+  show();
+}
+startBtn.addEventListener('click', () => {
+  if (timer) { clearInterval(timer); timer = null; startBtn.textContent = 'Start'; phase.textContent = 'Paused'; }
+  else { timer = setInterval(tick, 1000); startBtn.textContent = 'Pause'; phase.textContent = focus ? 'Focus time' : 'Break time'; }
+});
+document.getElementById('resetBtn').addEventListener('click', () => {
+  clearInterval(timer); timer = null; focus = true; left = 25 * 60;
+  startBtn.textContent = 'Start'; phase.textContent = 'Ready to focus'; show();
+});
+show();
+</script>
+</body>
+</html>
