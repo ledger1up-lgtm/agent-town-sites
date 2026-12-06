@@ -6,9 +6,12 @@
 <title>Free Tools: Freelance Rate, Subscription Tracker, Pomodoro Timer</title>
 <meta name="description" content="Three free, private, browser-based tools: freelance rate calculator, subscription cost tracker, and a Pomodoro timer. No sign-up.">
 <style>
-  :root { --bg:#f7f7f5; --card:#fff; --ink:#1d1d1f; --muted:#6b6b6b; --accent:#2f6fed; --line:#e3e3e0; }
+  :root { --bg:#0a0a0a; --card:#0a0a0a; --ink:#f5f5f7; --muted:#86868b; --accent:#f5f5f7; --line:#1f1f22; }
   * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  body { margin:0; font-family: "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", "Helvetica Neue", Arial, sans-serif; background:linear-gradient(#0a0a0a,#000000); color:var(--ink); line-height:1.5; min-height:100vh; }
+  a { color:#f5f5f7; }
+  .mark { width:40px; height:40px; color:#f5f5f7; display:block; }
+  h1, h2 { font-weight:600; letter-spacing:-0.02em; }
   header, main, footer { max-width: 860px; margin: 0 auto; padding: 16px; }
   header h1 { font-size: 1.8rem; margin: 16px 0 4px; }
   header p { color: var(--muted); margin: 0 0 8px; }
@@ -17,8 +20,9 @@
   .card .sub { color:var(--muted); margin:0 0 12px; font-size:.95rem; }
   label { display:block; font-size:.9rem; margin:10px 0 4px; }
   input { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; font-size:1rem; }
-  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:10px 16px; font-size:1rem; cursor:pointer; margin-top:12px; }
-  button.secondary { background:#555; }
+  button { background:var(--accent); color:#0a0a0a; border:0; border-radius:8px; padding:10px 16px; font-size:1rem; cursor:pointer; margin-top:12px; }
+  button.secondary { background:#1d1d1f; color:#f5f5f7; }
+  input, select { background:#000; color:#f5f5f7; }
   .result { margin-top:14px; font-size:1.1rem; font-weight:600; }
   .big { font-size:3rem; font-weight:700; font-variant-numeric: tabular-nums; margin:12px 0; }
   table { width:100%; border-collapse:collapse; margin-top:10px; font-size:.95rem; }
@@ -28,12 +32,13 @@
   .row3 { display:grid; grid-template-columns: 2fr 1fr 1fr; gap:8px; align-items:end; }
   @media (max-width:600px){ .row, .row3 { grid-template-columns:1fr; } }
   footer { color:var(--muted); font-size:.85rem; text-align:center; padding-bottom:40px; }
-  .x { background:none; color:#b00020; padding:2px 6px; margin:0; font-size:.9rem; }
+  .x { background:none; color:#86868b; padding:2px 6px; margin:0; font-size:.9rem; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Free Tools for Freelancers &amp; Focus</h1>
+  <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Hustlers Ambition mark"><path d="M132 372 L256 164 L380 372" fill="none" stroke="currentColor" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="84" r="30" fill="currentColor"/></svg>
+  <h1>Free tools for go-getters</h1>
   <p>Three quick tools that run entirely in your browser. Nothing is uploaded or saved to a server.</p>
 </header>
 
